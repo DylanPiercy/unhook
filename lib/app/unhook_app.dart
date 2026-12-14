@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:unhook/core/constants/app_constants.dart';
 import 'package:unhook/features/dashboard/viewmodels/dashboard_viewmodel.dart';
-import 'package:unhook/features/dashboard/views/dashboard_view.dart';
-
+import 'package:unhook/app/views/app_shell.dart';
 import 'package:unhook/shared/theme/app_themes.dart';
 
 class UnhookApp extends StatefulWidget {
@@ -29,7 +28,7 @@ class _UnhookAppState extends State<UnhookApp> {
       theme: AppThemes.light(),
       darkTheme: AppThemes.dark(),
       themeMode: ThemeMode.system,
-      home: DashboardView(viewModel: _dashboardViewModel),
+      home: AppShell(viewModel: _dashboardViewModel),
     );
   }
 }
