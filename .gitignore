@@ -81,3 +81,18 @@ coverage/
 # Debug symbols and obfuscation
 app.*.symbols
 app.*.map.json
+
+# Credentials
+*.pem
+*.p12
+*.pfx
+*service-account*.json
+*serviceAccountKey*.json
+secrets.properties
+
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
