@@ -10,6 +10,7 @@ abstract final class AppThemes {
   static ThemeData light() => _build(Brightness.light);
   static ThemeData dark() => _build(Brightness.dark);
 
+  /// Builds both brightness variants using the same component styles.
   static ThemeData _build(Brightness brightness) {
     final colors = ColorScheme.fromSeed(
       seedColor: _seed,

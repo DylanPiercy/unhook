@@ -3,6 +3,7 @@ import 'package:unhook/shared/theme/app_icons.dart';
 
 import 'package:unhook/shared/dialogs/app_dialog.dart';
 
+/// Returns true only when the user explicitly confirms the action.
 Future<bool> showConfirmActionDialog({
   required BuildContext context,
   required String title,
@@ -29,8 +30,7 @@ Future<bool> showConfirmActionDialog({
 
 /// Shared confirmation dialog for reversible/non-destructive choices.
 ///
-/// Permanent or destructive actions deliberately use the separate destructive
-/// dialog flow instead.
+/// Irreversible actions should use a dedicated confirmation flow.
 class ConfirmActionDialog extends StatelessWidget {
   const ConfirmActionDialog({
     super.key,

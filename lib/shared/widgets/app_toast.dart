@@ -52,6 +52,7 @@ abstract final class AppToast {
       ),
     };
 
+    // Replace existing feedback rather than queueing stale messages.
     final messenger = ScaffoldMessenger.of(context);
     messenger
       ..hideCurrentSnackBar()

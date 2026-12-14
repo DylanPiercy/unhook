@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Shared visual shell for every Unhook-designed dialog.
-///
-/// Specialised dialogs own their behaviour and content while [AppDialog]
-/// provides consistent sizing, spacing, header treatment and actions layout.
+/// Semantic tone used to style a dialog header.
 enum AppDialogTone { standard, info, warning, destructive }
 
+/// Shared visual shell for specialised dialogs.
+///
+/// Callers provide content and actions; this widget handles layout and styling.
 class AppDialog extends StatelessWidget {
   const AppDialog({
     super.key,
@@ -59,6 +59,7 @@ class AppDialog extends StatelessWidget {
         ? colorScheme.onSecondaryContainer
         : colorScheme.onPrimaryContainer;
 
+    // Build the header with optional icon, subtitle and trailing content.
     final titleWidget = Row(
       children: [
         if (icon != null || iconWidget != null) ...[

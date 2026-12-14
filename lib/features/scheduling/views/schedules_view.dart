@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:unhook/shared/widgets/feature_placeholder.dart';
 
+/// Placeholder for blocking schedules and usage limits.
 class SchedulesView extends StatelessWidget {
   const SchedulesView({super.key});
 

@@ -4,6 +4,7 @@ import 'package:unhook/features/dashboard/viewmodels/dashboard_viewmodel.dart';
 import 'package:unhook/shared/theme/app_icons.dart';
 import 'package:unhook/shared/widgets/dashboard_action_card.dart';
 
+/// Home dashboard presenting feature entry points.
 class DashboardView extends StatelessWidget {
   const DashboardView({
     super.key,
@@ -12,6 +13,8 @@ class DashboardView extends StatelessWidget {
   });
 
   final DashboardViewModel viewModel;
+
+  /// Delegates route selection to the application shell.
   final ValueChanged<AppDestination> onDestinationSelected;
 
   @override

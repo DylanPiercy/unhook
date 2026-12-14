@@ -3,6 +3,7 @@ import 'package:unhook/shared/theme/app_icons.dart';
 
 import 'package:unhook/shared/dialogs/app_dialog.dart';
 
+/// Presents an informational message until dismissed.
 Future<void> showInfoDialog({
   required BuildContext context,
   required String title,

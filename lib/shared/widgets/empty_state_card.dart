@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:unhook/shared/theme/app_icons.dart';
 
+/// Presents an empty content state with an optional recovery action.
 class EmptyStateCard extends StatelessWidget {
   const EmptyStateCard({
     super.key,

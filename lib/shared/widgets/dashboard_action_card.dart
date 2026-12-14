@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:unhook/shared/theme/app_icons.dart';
 
-/// A reusable navigation card.
+/// Reusable dashboard entry point with an icon, title and description.
 class DashboardActionCard extends StatelessWidget {
   const DashboardActionCard({
     super.key,

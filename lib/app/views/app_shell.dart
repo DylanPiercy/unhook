@@ -15,6 +15,7 @@ class AppShell extends StatelessWidget {
 
   final DashboardViewModel viewModel;
 
+  /// Opens a feature on its own route, preserving the home dashboard.
   void _openDestination(BuildContext context, AppDestination destination) {
     final page = switch (destination) {
       AppDestination.blocking => const BlockingView(),

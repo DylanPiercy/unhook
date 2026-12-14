@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:unhook/shared/widgets/feature_placeholder.dart';
 
+/// Placeholder for application preferences and permissions.
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
 

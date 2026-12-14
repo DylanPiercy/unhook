@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Presents an indeterminate progress indicator with a status message.
 class LoadingState extends StatelessWidget {
   const LoadingState({
     super.key,

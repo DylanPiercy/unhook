@@ -7,6 +7,7 @@ import 'package:unhook/core/services/app_error_logger.dart';
 void bootstrapApp({AppErrorLogger logger = const AppErrorLogger()}) {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Capture errors raised by the Flutter framework.
   FlutterError.onError = (details) {
     logger.record(
       details.exception,
@@ -16,6 +17,7 @@ void bootstrapApp({AppErrorLogger logger = const AppErrorLogger()}) {
     if (kDebugMode) FlutterError.presentError(details);
   };
 
+  // Capture unhandled errors outside framework callbacks.
   PlatformDispatcher.instance.onError = (error, stackTrace) {
     logger.record(error, stackTrace, context: 'Unhandled platform error');
     return true;

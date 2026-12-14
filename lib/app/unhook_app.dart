@@ -4,6 +4,7 @@ import 'package:unhook/features/dashboard/viewmodels/dashboard_viewmodel.dart';
 import 'package:unhook/app/views/app_shell.dart';
 import 'package:unhook/shared/theme/app_themes.dart';
 
+/// Root application that owns app-wide presentation dependencies.
 class UnhookApp extends StatefulWidget {
   const UnhookApp({super.key});
 
@@ -12,6 +13,7 @@ class UnhookApp extends StatefulWidget {
 }
 
 class _UnhookAppState extends State<UnhookApp> {
+  // Keep the ViewModel alive for the lifetime of the application.
   final DashboardViewModel _dashboardViewModel = DashboardViewModel();
 
   @override

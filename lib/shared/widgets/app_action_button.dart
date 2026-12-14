@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:unhook/shared/theme/app_icons.dart';
 
+/// Shared action button that supports loading, disabled and destructive states.
 class AppActionButton extends StatelessWidget {
   const AppActionButton({
     super.key,
@@ -26,6 +27,7 @@ class AppActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    // Prevent repeated actions while an operation is in progress.
     final canPress = enabled && !isLoading && onPressed != null;
     final style = destructive
         ? FilledButton.styleFrom(
