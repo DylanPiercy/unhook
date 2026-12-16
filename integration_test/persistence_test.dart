@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:unhook/core/exceptions/exceptions.dart';
 import 'package:unhook/core/services/local_persistence_service.dart';
 
 void main() {

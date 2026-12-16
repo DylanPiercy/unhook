@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
-import 'package:unhook/core/models/native_bridge_exception.dart';
+import 'package:unhook/core/enums/native_bridge_error.dart';
+import 'package:unhook/core/exceptions/exceptions.dart';
 
 /// Normalises native transport failures and decodes typed responses.
 ///

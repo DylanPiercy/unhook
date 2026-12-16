@@ -1,7 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:unhook/core/enums/native_bridge_error.dart';
+import 'package:unhook/core/exceptions/exceptions.dart';
 import 'package:unhook/core/models/blocking_configuration.dart';
-import 'package:unhook/core/models/native_bridge_exception.dart';
 import 'package:unhook/core/services/local_persistence_service.dart';
 
 void main() {

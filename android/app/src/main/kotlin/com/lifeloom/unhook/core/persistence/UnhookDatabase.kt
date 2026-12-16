@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import com.lifeloom.unhook.core.exceptions.ConfigurationConflictException
 
 /** Owns the local SQLite schema and atomic configuration operations. */
 internal class UnhookDatabase private constructor(context: Context) :

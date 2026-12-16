@@ -39,6 +39,10 @@ schema and defaults are unchanged from PR 1.5.
 
 ## Errors
 
+Shared Dart exceptions live in `lib/core/exceptions/` and are imported through
+`exceptions.dart`. The associated error categories live in `core/enums/`.
+Feature-specific exceptions should stay within their owning feature.
+
 Native errors use fixed codes with non-sensitive messages and null details.
 Unknown methods return the standard not-implemented response.
 

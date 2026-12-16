@@ -1,7 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:unhook/core/enums/native_bridge_error.dart';
 import 'package:unhook/core/enums/native_platform.dart';
-import 'package:unhook/core/models/native_bridge_exception.dart';
+import 'package:unhook/core/exceptions/exceptions.dart';
 import 'package:unhook/core/platform/platform_contract.dart';
 import 'package:unhook/core/platform/platform_info_channel.dart';
 import 'package:unhook/core/services/native_platform_service.dart';

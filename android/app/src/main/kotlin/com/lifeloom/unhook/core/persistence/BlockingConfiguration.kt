@@ -7,5 +7,3 @@ internal data class BlockingConfiguration(
     val webBlockingEnabled: Boolean,
     val revision: Long,
 )
-
-internal class ConfigurationConflictException : IllegalStateException()

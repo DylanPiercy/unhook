@@ -1,5 +1,6 @@
 package com.lifeloom.unhook.core.persistence
 
+import com.lifeloom.unhook.core.exceptions.ConfigurationConflictException
 import com.lifeloom.unhook.platform.PlatformContract
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
