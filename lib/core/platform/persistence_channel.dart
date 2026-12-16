@@ -1,44 +1,41 @@
 import 'package:flutter/services.dart';
 import 'package:unhook/core/models/blocking_configuration.dart';
+import 'package:unhook/core/platform/native_channel.dart';
+import 'package:unhook/core/platform/platform_contract.dart';
 
 /// Transports typed configuration snapshots to and from the native database.
 class PersistenceChannel {
   const PersistenceChannel({
-    MethodChannel channel = const MethodChannel(
-      'com.lifeloom.unhook/persistence',
-    ),
-    // ignore: prefer_initializing_formals
-  }) : _channel = channel;
+    this._channel = const MethodChannel(PlatformContract.persistenceChannel),
+  });
 
   final MethodChannel _channel;
 
-  Future<BlockingConfiguration> readConfiguration() async {
-    final response = await _channel.invokeMapMethod<String, Object?>(
-      'readConfiguration',
-    );
-    return _decode(response);
-  }
+  Future<BlockingConfiguration> readConfiguration() => NativeChannel.invoke(
+    channel: _channel,
+    method: PlatformContract.readConfiguration,
+    decode: _decode,
+  );
 
   Future<BlockingConfiguration> saveConfiguration(
     BlockingConfiguration configuration,
-  ) async {
-    final response = await _channel.invokeMapMethod<String, Object?>(
-      'saveConfiguration',
-      <String, Object>{
-        'masterEnabled': configuration.masterEnabled,
-        'appBlockingEnabled': configuration.appBlockingEnabled,
-        'webBlockingEnabled': configuration.webBlockingEnabled,
-        'revision': configuration.revision,
-      },
-    );
-    return _decode(response);
-  }
+  ) => NativeChannel.invoke(
+    channel: _channel,
+    method: PlatformContract.saveConfiguration,
+    arguments: <String, Object>{
+      'masterEnabled': configuration.masterEnabled,
+      'appBlockingEnabled': configuration.appBlockingEnabled,
+      'webBlockingEnabled': configuration.webBlockingEnabled,
+      'revision': configuration.revision,
+    },
+    decode: _decode,
+  );
 
-  BlockingConfiguration _decode(Map<String, Object?>? response) {
-    final masterEnabled = response?['masterEnabled'];
-    final appBlockingEnabled = response?['appBlockingEnabled'];
-    final webBlockingEnabled = response?['webBlockingEnabled'];
-    final revision = response?['revision'];
+  BlockingConfiguration _decode(Map<String, Object?> response) {
+    final masterEnabled = response['masterEnabled'];
+    final appBlockingEnabled = response['appBlockingEnabled'];
+    final webBlockingEnabled = response['webBlockingEnabled'];
+    final revision = response['revision'];
     if (masterEnabled is! bool ||
         appBlockingEnabled is! bool ||
         webBlockingEnabled is! bool ||

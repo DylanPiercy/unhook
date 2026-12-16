@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:unhook/core/models/blocking_configuration.dart';
+import 'package:unhook/core/models/native_bridge_exception.dart';
 import 'package:unhook/core/services/local_persistence_service.dart';
 
 void main() {
@@ -61,6 +63,52 @@ void main() {
       channel,
       (_) async => {...initial, 'revision': -1},
     );
-    await expectLater(service.readConfiguration(), throwsFormatException);
+    await expectLater(
+      service.readConfiguration(),
+      throwsA(
+        isA<NativeBridgeException>().having(
+          (error) => error.error,
+          'error',
+          NativeBridgeError.invalidResponse,
+        ),
+      ),
+    );
+  });
+
+  test(
+    'Rejects invalid write revisions without invoking native code',
+    () async {
+      messenger.setMockMethodCallHandler(channel, (_) async {
+        fail('Invalid configuration must not reach the native database.');
+      });
+      for (final revision in [-1, 0x7fffffffffffffff]) {
+        final configuration = BlockingConfiguration(
+          masterEnabled: false,
+          appBlockingEnabled: false,
+          webBlockingEnabled: false,
+          revision: revision,
+        );
+        await expectLater(
+          service.saveConfiguration(configuration),
+          throwsArgumentError,
+        );
+      }
+    },
+  );
+
+  test('Exposes a typed persistence failure', () async {
+    messenger.setMockMethodCallHandler(channel, (_) async {
+      throw PlatformException(code: 'persistence_error');
+    });
+    await expectLater(
+      service.readConfiguration(),
+      throwsA(
+        isA<NativeBridgeException>().having(
+          (error) => error.error,
+          'error',
+          NativeBridgeError.persistenceFailure,
+        ),
+      ),
+    );
   });
 }

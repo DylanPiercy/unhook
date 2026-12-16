@@ -1,24 +1,24 @@
 package com.lifeloom.unhook
 
-import com.lifeloom.unhook.core.persistence.PersistenceChannel
-import com.lifeloom.unhook.core.persistence.UnhookDatabase
+import com.lifeloom.unhook.platform.PlatformBridge
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 
 class MainActivity : FlutterActivity() {
-    private var persistenceChannel: PersistenceChannel? = null
+    private var platformBridge: PlatformBridge? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        persistenceChannel = PersistenceChannel(
+        platformBridge?.detach()
+        platformBridge = PlatformBridge(
             flutterEngine.dartExecutor.binaryMessenger,
-            UnhookDatabase.getInstance(applicationContext),
+            applicationContext,
         ).also { it.attach() }
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
-        persistenceChannel?.detach()
-        persistenceChannel = null
+        platformBridge?.detach()
+        platformBridge = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 }
